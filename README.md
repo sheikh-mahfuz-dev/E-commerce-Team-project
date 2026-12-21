@@ -32,7 +32,8 @@ The codebase is split into small, focused Django apps (accounts, catalog, cart, 
 - 🔎 Product detail pages
 - 🛒 Add to cart, update quantity, remove items
 - 📦 Place orders and track order history
-- 💳 Secure checkout and payment flow
+- 💳 Secure checkout with Cash on Delivery or online payment (SSLCommerz Sandbox)
+- 🚚 Order tracking: Pending → Confirmed → Processing → Shipped → Delivered
 
 ### 🧑‍💼 For Admins
 - 📊 Dashboard to oversee the store
@@ -52,8 +53,9 @@ The codebase is split into small, focused Django apps (accounts, catalog, cart, 
 | Layer | Technology |
 |-------|------------|
 | **Backend** | Python, Django |
-| **Frontend** | HTML5, CSS3, JavaScript (Django Templates) |
-| **Database** | SQLite (development) — easily swappable for PostgreSQL / MySQL |
+| **Frontend** | HTML5, Tailwind CSS, JavaScript (Django Templates) |
+| **Database** | SQLite (development) — easily swappable for PostgreSQL |
+| **Payments** | Cash on Delivery (COD) and SSLCommerz Sandbox |
 | **Config** | `python-dotenv` / `.env` |
 | **Version Control** | Git & GitHub |
 
@@ -163,7 +165,9 @@ Copy `.env.example` to `.env` and update it. Typical values:
 | `SECRET_KEY` | Django secret key |
 | `DEBUG` | `True` for development, `False` for production |
 | `ALLOWED_HOSTS` | Comma-separated list of allowed hosts |
-| Payment keys | API keys for your payment gateway (see `.env.example`) |
+| `SSLC_STORE_ID` | SSLCommerz Sandbox Store ID |
+| `SSLC_STORE_PASSWORD` | SSLCommerz Sandbox Store Password |
+| `SSLC_SANDBOX` | `True` for sandbox testing |
 
 > ⚠️ **Never commit your real `.env` file.** It is already listed in `.gitignore`.
 
@@ -223,12 +227,20 @@ Please keep code clean, follow PEP 8, and test your changes before submitting.
 
 ## 👥 Team
 
+We are a **10-member team** working on a single repository using a fork-and-pull-request workflow. Every change goes through a Pull Request reviewed by the Team Leader.
+
 | Name | Role | GitHub |
 |------|------|--------|
-| **Sheikh Mahfuz** | Team Lead / Developer | [@sheikh-mahfuz-dev](https://github.com/sheikh-mahfuz-dev) |
-| Member 2 | Developer | [@username](https://github.com/username) |
-| Member 3 | Developer | [@username](https://github.com/username) |
-| Member 4 | Developer | [@username](https://github.com/username) |
+| **Sheikh Mahfuz** | Team Leader, Core, Homepage and DB Monitor | [@sheikh-mahfuz-dev](https://github.com/sheikh-mahfuz-dev) |
+| **Fahim** | Accounts and DB Monitor | `@github-username` |
+| **Ferdous** | Catalog (Product and Category) | `@github-username` |
+| **Zisan** | Product Details | `@github-username` |
+| **Mahee** | Shopping Cart | `@github-username` |
+| **Farah** | Checkout and Order Creation | `@github-username` |
+| **Oman** | Payment (COD + SSLCommerz) | `@github-username` |
+| **Noman** | Customer Orders | `@github-username` |
+| **Rasel** | Admin Catalog and Admin Dashboard | `@github-username` |
+| **Borsha** | Templates Monitor and Checkout/Order QA | `@github-username` |
 
 🏫 Developed as a team project at **Mymensingh Polytechnic Institute** — Computer Science & Technology (CST).
 
