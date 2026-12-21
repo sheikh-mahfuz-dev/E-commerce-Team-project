@@ -14,7 +14,16 @@ SECRET_KEY = 'django-insecure-#53et^lzp&3k_=9$9e(ttsun!0%5gk509ag*=--3kv$7o1v83c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    '.trycloudflare.com',
+]
+
+# Required so login, signup, and add-to-cart forms work over HTTPS
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.trycloudflare.com',
+]
 
 
 # Application definition
